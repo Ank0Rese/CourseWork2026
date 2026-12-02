@@ -1,0 +1,51 @@
+{
+  "name": "coursework2026",
+  "version": "1.0.0",
+  "description": "Кросплатформний додаток для оптимізації та планування технічного обслуговування автомобіля",
+  "main": "main/main.js",
+  "scripts": {
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "start": "concurrently -k \"npm run dev:vite\" \"npm run dev:electron\"",
+    "build": "vite build",
+    "rebuild": "electron-rebuild -f -w sqlite3",
+    "test": "node --test tests/optimizer.test.mjs",
+    "dist": "npm run build && electron-builder --win portable"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.8",
+    "react": "^19.0.0",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^19.0.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+  "appId": "ua.lnu.carmaintenance.app",
+  "productName": "CarMaintenance",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "main/**/*",
+    "database/db.js",
+    "database/schema.sql",
+    "package.json"
+  ],
+  "asarUnpack": [
+    "node_modules/sqlite3/**"
+  ],
+  "win": {
+    "target": "portable"
+  }
+}
+}

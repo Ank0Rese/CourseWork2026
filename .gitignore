@@ -1,0 +1,20 @@
+# Залежності
+node_modules/
+
+# Зібрані файли
+dist/
+out/
+
+# Тимчасові файли SQLite та локальна БД з тестовими даними
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+database/maintenance_data.db
+
+# Логи та системні файли
+*.log
+.DS_Store
+Thumbs.db
+release/
+
+.vs/
